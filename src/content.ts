@@ -317,14 +317,14 @@ export const certifications = [
   'Certificate of Achievement, ICPC (programming contest), May 2018',
 ];
 
-/** The page prints `description` and `result` for the two larger projects and only `description` for the small ones. `detail` is folded or left to the Twin. */
+/** Small cards print only `description`. `result` and `detail` stay available to the search and the Twin. */
 export interface Project { id: string; name: string; status: string; title: string; description: string; result: string; detail: string; stack: string[]; url: string }
 export const otherProjects: Project[] = [
   {
     id: 'sila-4b', name: 'SILA-4B', status: 'Fine-tuning experiment, 2026',
-    title: 'A fine-tune that lost to its base model',
-    description: 'Can Arabic-only fine-tuning make a small model better at calling tools? I trained a QLoRA adapter for Qwen3-4B on 6,600 synthetic Arabic examples, on an 8 GB laptop GPU.',
-    result: 'No. It got fewer tool calls right than its base model, in Arabic and in English, and failed the pass criteria I had set in advance.',
+    title: 'Arabic LLM fine-tuning and evaluation',
+    description: 'An Arabic tool-calling experiment. I trained a QLoRA adapter for Qwen3-4B on 6,600 synthetic examples, on an 8 GB laptop GPU, and built an evaluation that compares it with the base model on 600 test cases.',
+    result: 'The adapter got fewer tool calls right than its base model, in Arabic and in English, and failed the pass criteria set in advance.',
     detail: 'The adapter picked the right tool as often as the base model, but argument mistakes and clarifying questions it did not need cost it points in Arabic, and it slipped in English too. Both models ran with the same prompts, schemas and decoding, on test data checked for overlap with training. A second run on revised data is not finished.',
     stack: ['PyTorch', 'Transformers', 'QLoRA', 'PEFT', 'TRL', 'bitsandbytes', 'uv'], url: 'https://github.com/ahmadnouh97/sila-4b',
   },
@@ -360,11 +360,6 @@ export const otherProjects: Project[] = [
     detail: 'The Twin runs on Cloudflare: it picks evidence, drafts an answer, and has the second pass compare the draft with that evidence.',
     stack: ['TypeScript', 'Vite', 'Cloudflare Pages', 'Groq', 'Turnstile', 'GitHub Actions'], url: 'https://github.com/ahmadnouh97/ahmad-nouh-portfolio',
   },
-];
-export const silaResults = [
-  { name: 'Arabic tool calls', base: 58, tuned: 53, total: 70 },
-  { name: 'Arabic, no tool needed', base: 17, tuned: 17, total: 30 },
-  { name: 'English tool calls (BFCL)', base: 469, tuned: 457, total: 500 },
 ];
 
 // Precise scope for the AI Twin. Not printed on pages.

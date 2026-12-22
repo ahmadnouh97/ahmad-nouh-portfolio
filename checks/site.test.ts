@@ -628,7 +628,14 @@ test('public content stays attributed and excludes private profile details', asy
   assert.match(JSON.stringify(cases[1]), /15 minutes.*under 3/);
   assert.match(JSON.stringify(cases[2]), /30,000 requests/);
   assert.match(JSON.stringify(cases[2]), /about 90%/);
-  assert.match(JSON.stringify(cases[2]), /DVC/);
+  // Lableb is described by contribution and outcome. Its technology stays off the public site and out of the Twin's evidence.
+  const tasks = ['Spelling correction', 'NER', 'POS tagging', 'Transliteration', 'Stemming', 'Offline A/B testing'];
+  const tools = [...cases.flatMap(c => c.stack), ...skills.flatMap(s => s.work)].filter(name => !tasks.includes(name));
+  const lableb = JSON.stringify([cases[2], docs.filter(d => d.id.startsWith('lableb-')), chatPassages.filter(p => p.id.startsWith('lableb-'))]);
+  assert.deepEqual(cases[2].stack, []);
+  assert.match(chatPassages.find(p => p.id === 'skills-3')!.text, /Used professionally, in his jobs: Python.*\bGo\b/, 'Tools without a named employer still count as professional experience');
+  for (const tool of tools) assert.ok(!new RegExp(`(?<![\\w-])${tool.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(lableb), `Lableb mentions ${tool}`);
+  assert.doesNotMatch(lableb, /microservice|built on|versioned|\d+ documents|thousands of documents/i);
   assert.match(JSON.stringify(cases[3]), /hosted Groq/);
   assert.deepEqual(languages, ['Arabic: Native or bilingual', 'English: Professional working proficiency', 'Turkish: Intermediate']);
   assert.doesNotMatch(publicFacts, /\+90|Limited working|salary|residence.permit|Eyüpsultan|20%|n8n|164,000|966,054/i);
@@ -923,7 +930,7 @@ test('site search ranks the right work for English, Arabic, misspelled, and natu
   for (const [query, expected, within] of [
     ['recommendations', 'blink-recommendations', 1], ['recomendation', 'blink-recommendations', 1], ['spam', 'lableb-spam', 1],
     ['latency', 'ment-pipeline', 2], ['neo4j', 'ment-graph', 1], ['knowledge graph', 'ment-graph', 1], ['RAG', 'second-memory-retrieval', 2],
-    ['AI agents', 'blink-agent', 3], ['Go', 'lableb-spam', 1], ['work', 'lableb-search', 9], ['solr', 'lableb-search', 1], ['fine-tuning', 'sila-4b', 1],
+    ['AI agents', 'blink-agent', 3], ['Go', 'skills-3', 1], ['work', 'lableb-search', 9], ['search engine', 'lableb-search', 2], ['fine-tuning', 'sila-4b', 1],
     ['بحث عربي', 'lableb-search', 1], ['توصيات', 'blink-recommendations', 1], ['what did ahmad build with redis?', 'blink-recommendations', 1],
     ['turkish', 'languages', 1], ['email', 'contact', 1],
   ] as const) assert.ok(top(query, within).includes(expected), `${query}: ${top(query, 5)}`);

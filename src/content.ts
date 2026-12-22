@@ -142,45 +142,44 @@ export const cases: Case[] = [
     role: 'AI Engineer', location: 'Remote', headquarters: 'Dubai, UAE',
     category: 'Arabic search and NLP for businesses',
     title: 'Arabic search, spam filtering and the language services behind them',
-    summary: 'A production spam classifier in Go, contributions to a SaaS Arabic search engine on Solr, and Arabic NLP models and microservices.',
+    summary: 'A production spam classifier, contributions to a SaaS Arabic search engine, and Arabic NLP models and services.',
     intro: 'Lableb provides Arabic search and language technology to other businesses. I joined as an AI engineering intern from April to July 2020 and continued as an AI engineer, moving between model research and the services that put it to use.',
     highlights: [
-      'Built a production spam classifier in Go that handled ==up to 30,000 requests a day== and filtered ==about 90%== of spam queries.',
-      'Contributed to a SaaS Arabic search engine on Apache Solr, with client collections of hundreds of thousands of documents.',
-      'Compared n-gram and neural approaches to Arabic spelling correction and moved to KenLM for its better runtime.',
-      'Trained and evaluated Arabic NER, part-of-speech and transliteration models, and built microservices in Python, Go and Java.',
+      'Built a production spam classifier that handled ==up to 30,000 requests a day== and filtered ==about 90%== of spam queries.',
+      'Contributed to a SaaS search engine used by Arabic websites.',
+      'Compared several approaches to Arabic spelling correction and moved to one that ran faster with comparable results.',
+      'Trained and evaluated Arabic models for entity recognition, part-of-speech tagging and transliteration, and built Arabic language services.',
     ],
-    stack: ['Python', 'Go', 'Java', 'Apache Solr', 'TensorFlow', 'Hugging Face', 'KenLM', 'NLTK', 'Azure Machine Learning', 'DVC', 'Flask', 'Spring Boot'],
+    stack: [], // The company's technology is not described anywhere on this site.
     sections: [
       {
-        id: 'spam', title: 'A spam classifier in Go', label: 'Production service',
+        id: 'spam', title: 'A spam classifier for search boxes', label: 'Production service',
         paragraphs: [
-          'Search boxes on public websites collect a lot of junk. I built a B2B service in Go that classifies incoming queries and filters the spam. It handled ==up to 30,000 requests a day== and caught ==about 90%== of spam queries, with care taken not to block real ones.',
+          'Search boxes on public websites collect a lot of junk. I built a B2B service that classifies incoming queries and filters the spam. It handled ==up to 30,000 requests a day== and caught ==about 90%== of spam queries, with care taken not to block real ones.',
         ],
-        scope: 'The 90% describes the share of spam queries detected or filtered. It is not overall accuracy, precision, or F1. No false-positive rate, customer count, or service-level objective is recorded. The Go framework used for this service is not specified.',
+        scope: 'The 90% describes the share of spam queries detected or filtered. It is not overall accuracy, precision, or F1. No false-positive rate, customer count, or service-level objective is recorded. How the service is built is not shared publicly.',
       },
       {
         id: 'search', title: 'Search for Arabic websites', label: 'SaaS search contribution',
         paragraphs: [
-          'I contributed to the SaaS search engine that Arabic websites use, built on Apache Solr and microservices. Client collections ranged from thousands to hundreds of thousands of documents.',
-          'I ran offline A/B comparisons on query datasets to choose between variants of spelling correction, entity recognition, transliteration and retrieval. I also watched the live engine through a dashboard of total searches, click-through rate, searches with no results, and the most used filters.',
+          'I contributed to the SaaS search engine that Arabic websites use. I ran offline A/B comparisons to choose between variants of spelling correction, entity recognition, transliteration and retrieval, and kept track of how the live search was performing.',
         ],
-        scope: 'This was a contribution to a team product. Individual Solr configuration, indexing, or relevance tuning is not documented, nor are query volumes and latency. Collection sizes are per client and must not be summed. The A/B comparisons were offline on query datasets; no live randomized traffic, statistical significance, or business uplift is documented. Ahmad used the dashboard; who built it is not specified. This is website search, not e-commerce product search.',
+        scope: 'This was a contribution to a team product. Its technology, size, and internal design are not shared publicly. The A/B comparisons were offline; no live randomized traffic, statistical significance, or business uplift is documented. This is website search, not e-commerce product search.',
       },
       {
         id: 'spelling', title: 'Correcting Arabic spelling', label: 'Research and engineering',
         paragraphs: [
-          'I worked through several approaches to spelling correction, from NLTK n-gram models to neural noisy-channel models. KenLM gave comparable results with a better runtime, so that is where I moved. Datasets and model artifacts were versioned with DVC.',
+          'I compared several approaches to correcting Arabic spelling. The one I moved to gave comparable results and ran faster.',
         ],
-        scope: 'No quantified quality improvement is published for this work because the metric and baseline are not established.',
+        scope: 'No quantified quality improvement is published for this work because the metric and baseline are not established. The approaches compared are not shared publicly.',
       },
       {
         id: 'language-services', title: 'Models and language services', label: 'Arabic NLP',
         paragraphs: [
-          'I researched, trained and evaluated Arabic models for named entity recognition, part-of-speech tagging and transliteration in Azure Machine Learning, tracking F1, precision, recall or accuracy depending on the task.',
-          'On the service side I built microservices for synonym extraction, English-to-Arabic transliteration, turning free text into structured data, and Arabic word stemming, which I wrote in Go. Across the services I worked with Python and Flask, Go and Fiber, and Java with Spring Boot.',
+          'I researched, trained and evaluated Arabic models for named entity recognition, part-of-speech tagging and transliteration, tracking F1, precision, recall or accuracy depending on the task.',
+          'I also built services for synonym extraction, English-to-Arabic transliteration, word stemming, and turning free text into structured data.',
         ],
-        scope: 'These research models are distinct from the production spam service; which models were rolled out is not specified. The record does not assign every framework to a particular service or give throughput for each one.',
+        scope: 'These research models are distinct from the production spam service; which models were rolled out is not specified. How the models and services are built is not shared publicly.',
       },
     ],
   },
@@ -251,14 +250,14 @@ export const skills: SkillGroup[] = [
     personal: ['LangGraph', 'LangChain', 'Groq', 'Gemini embeddings', 'RAG'],
   },
   {
-    name: 'Search, retrieval and recommendations', note: 'From Solr to vectors to graphs, and measuring which is better.',
-    work: ['Apache Solr', 'pgvector', 'Content-based filtering', 'Embeddings', 'Neo4j', 'Offline A/B testing'],
+    name: 'Search, retrieval and recommendations', note: 'Keyword, vector and graph retrieval, and measuring which works better.',
+    work: ['pgvector', 'Content-based filtering', 'Embeddings', 'Neo4j', 'Offline A/B testing'],
     personal: ['Hybrid search', 'Reciprocal Rank Fusion', 'pgvector', 'ChromaDB', 'Sentence Transformers', 'Recall@k and MRR'],
     also: ['Milvus'],
   },
   {
     name: 'Arabic NLP and machine learning', note: 'Training, evaluating and choosing models.',
-    work: ['Spelling correction', 'NER', 'POS tagging', 'Transliteration', 'Stemming', 'TensorFlow', 'Keras', 'Hugging Face', 'KenLM', 'NLTK', 'Azure Machine Learning', 'DVC', 'pandas'],
+    work: ['Spelling correction', 'NER', 'POS tagging', 'Transliteration', 'Stemming', 'TensorFlow', 'Keras', 'Hugging Face', 'Azure Machine Learning', 'DVC', 'pandas'],
     personal: ['PyTorch', 'QLoRA', 'PEFT', 'TRL', 'scikit-learn', 'MLflow', 'Snorkel'],
   },
   {

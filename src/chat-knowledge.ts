@@ -8,7 +8,7 @@ const thirdPerson = (text: string) => text
   .replace(/\bI\b/g, 'Ahmad').replace(/\bMy\b/g, 'His').replace(/\bmy\b/g, 'his').replace(/\bme\b/g, 'him');
 const passage = (id: string, title: string, text: string, source = '') => ({ id, title, text: thirdPerson(plain(text)), source });
 
-const toolList = (s: SkillGroup) => `At work: ${s.work.join(', ')}. In personal projects: ${s.personal.join(', ')}.${s.also ? ` Also used, with employer and scope not documented: ${s.also.join(', ')}.` : ''}`;
+const toolList = (s: SkillGroup) => `Used professionally, in his jobs: ${s.work.join(', ')}. In personal projects: ${s.personal.join(', ')}.${s.also ? ` Also used, with employer and scope not documented: ${s.also.join(', ')}.` : ''}`;
 
 export const recruiterPrompts = [
   ['Experience', 'Tell me about Ahmad’s professional experience.'],

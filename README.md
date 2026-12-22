@@ -2,7 +2,7 @@
 
 [Live portfolio](https://me.nouhlab.com/) · [GitHub](https://github.com/ahmadnouh97)
 
-A portfolio you can search. The home page opens with a small hybrid search engine over the work it describes, and every skill on the site is a link that runs a search. Built with Vite, TypeScript, CSS, and Cloudflare Pages Functions, without a UI framework. The AI Twin uses Groq GPT-OSS models with Cloudflare Workers AI fallbacks; explicit contact submissions send an email through Resend. Turnstile protects both routes.
+A portfolio you can search. A small hybrid search engine covers the work it describes: open it from the header on any page, press `/`, or select any skill. Built with Vite, TypeScript, CSS, and Cloudflare Pages Functions, without a UI framework. The AI Twin uses Groq GPT-OSS models with Cloudflare Workers AI fallbacks; explicit contact submissions send an email through Resend. Turnstile protects both routes.
 
 ## Run locally
 
@@ -36,11 +36,11 @@ This uses GitHub-hosted Linux runners and the existing Cloudflare Pages project;
 
 ## Source
 
-- `src/content.ts`: public facts curated from the resume knowledge base (last reviewed December 22, 2026), shared by the pages, the search, and the Twin. The private master document stays outside this repository. `==text==` marks a measured result and renders as the yellow highlighter. `scope` fields hold measurement limits that only the Twin reads.
+- `src/content.ts`: public facts curated from the resume knowledge base (last reviewed December 22, 2026), shared by the pages, the search, and the Twin. The private master document stays outside this repository. `==text==` marks a measured result and renders as the mint highlighter. `scope` fields hold measurement limits that only the Twin reads.
 - `scripts/render.ts` and `scripts/pages/`: build-time HTML for the homepage, four case studies, privacy page, and 404 page. Figures live in `scripts/pages/figures.ts`.
 - `src/style.css`: sage and teal themes for light and dark, responsive layouts, and motion.
 - `src/main.ts`: starts the browser modules below.
-- `src/search.ts`, `src/search-docs.ts`, `src/search-ui.ts`, `src/results.ts`: the search engine, its documents, its interface, and the result row shared by the build and the browser.
+- `src/search.ts`, `src/search-docs.ts`, `src/search-ui.ts`, `src/results.ts`: the search engine, its documents, its dialog, and the result row.
 - `src/preferences.ts`: theme, motion, and the mobile menu. `src/race.ts`: the pipeline comparison on MENT.
 - `src/twin-ui.ts`: chat dialog, streamed responses, and stop/retry states. `src/lead-ui.ts`: contact form. `src/services.ts`: public configuration and Turnstile, used by both.
 - `src/stream.ts`: shared SSE decoder; handles fragmented UTF-8 and CRLF.
@@ -109,7 +109,7 @@ Only the standalone portfolio source, public assets, and CI configuration belong
 
 Public copy preserves the distinction between Blink's delivered recommendations and beta agent, MENT's measured pipeline improvements and separate graph/agent contributions, and Lableb's model research and production spam service. No employer screenshots or internal diagrams are included.
 
-Fonts are self-hosted: Kufam for headings and Arabic, IBM Plex Sans for text. Their OFL licenses are included under `public/fonts/`.
+Fonts are self-hosted: Bricolage Grotesque for headings, IBM Plex Sans for text, and IBM Plex Sans Arabic for Arabic. Their OFL licenses are included under `public/fonts/`.
 
 Project screenshots under `public/projects/` are actual captures from the personal project repositories. The Second Memory video and captures use synthetic sample notes. Topic Classification captures show its Streamlit workflow and are not presented as a new benchmark. No employer systems are pictured.
 

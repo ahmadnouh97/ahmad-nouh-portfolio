@@ -30,7 +30,7 @@ export const chatPassages = [
   ]),
   passage('blink-ocr', 'Blink · Document extraction from PDFs and images', knowledgeNotes.blinkExtraction, '/work/blink/'),
   ...skills.map((s, i) => passage(`skills-${i}`, s.name, `${s.note}\n\n${toolList(s)}`, '/#skills')),
-  ...otherProjects.map((p, i) => passage(`project-${i}`, `${p.name} · ${p.status}`, `${p.title}. ${p.description}\n\n${p.result}\n\nTools: ${p.stack.join(', ')}.`, p.url)),
+  ...otherProjects.map((p, i) => passage(`project-${i}`, `${p.name} · ${p.status}`, `${p.title}. ${p.description}\n\n${p.result} ${p.detail}\n\nTools: ${p.stack.join(', ')}.`, p.url)),
   passage('sila-results', 'SILA-4B · Evaluation & follow-up', knowledgeNotes.sila, otherProjects[0].url),
   passage('topic-scope', 'Topic Classification · Pipeline & evaluation scope', knowledgeNotes.topicClassification, otherProjects[1].url),
   passage('independent-limits', 'Personal demo evaluation scope', knowledgeNotes.independentProjectLimits, '/#projects'),

@@ -14,7 +14,7 @@ const from = (slug: string, id: string, title: string, text: string, tools: stri
 };
 const project = (id: string, title: string, text: string): Doc => {
   const p = otherProjects.find(item => item.id === id)!;
-  return { id, title, source: `${p.name}, personal project`, text, keywords: `${p.stack.join(' ')} ${p.description} ${p.result}`, href: `/#${id}` };
+  return { id, title, source: `${p.name}, personal project`, text, keywords: `${p.stack.join(' ')} ${p.description} ${p.result} ${p.detail}`, href: `/#${id}` };
 };
 
 export const docs: Doc[] = [
@@ -48,5 +48,3 @@ export const docs: Doc[] = [
   ...skills.map((group, i): Doc => ({ id: `skills-${i}`, title: `Tools: ${group.name}`, source: 'Skills', text: group.note, keywords: [...new Set([...group.work, ...group.personal, ...(group.also ?? [])])].join(' '), href: '/#skills', listing: true })),
   { id: 'contact', title: 'Get in touch', source: profile.email, text: 'Send a message from this page, by email, or on LinkedIn.', keywords: 'contact email hire LinkedIn message interview available CV resume', href: '/#contact' },
 ];
-/** Shown before anyone types: the four entries with the strongest evidence. */
-export const startingPoint = docs.slice(0, 4);

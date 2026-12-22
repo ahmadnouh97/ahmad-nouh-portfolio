@@ -14,8 +14,8 @@ export const plain = (text: string) => text.replaceAll('==', '');
 
 export const profile = {
   name: 'Ahmad Nouh', role: 'AI Engineer', location: 'Istanbul, Turkey',
-  headline: 'I build search, LLM and agent systems, and the backends that run them.',
-  intro: 'AI engineer in Istanbul with about six years in the field. I started with Arabic search and NLP, and since 2023 most of my work has been LLM pipelines, agents and the Python services around them.',
+  headline: 'I build search, LLM and agent systems.',
+  intro: 'AI engineer in Istanbul with about six years in the field. I started with Arabic search and NLP. Since 2023 I have worked mostly on LLM pipelines, agents and the Python backends that run them.',
   description: 'Ahmad Nouh is an AI engineer in Istanbul working on LLM pipelines, AI agents, search and recommendations, Arabic NLP, and Python backends.',
   availability: 'Open to AI engineering roles across EMEA', email: 'ahmadnouh428@gmail.com',
   github: 'https://github.com/ahmadnouh97', linkedin: 'https://www.linkedin.com/in/ahmad-nouh/',
@@ -24,6 +24,14 @@ export const profile = {
   tooling: 'I use AI coding tools every day: mostly Cursor at MENT, Cursor and Claude Code at Blink, and Claude Code for my own projects now. I also write custom Claude Code Skills for my personal workflows.',
 };
 
+/** The three measured results that open the home page. Each links to the section that explains it. */
+export const proof = [
+  { value: 'About 15 min to under 3', text: 'Runtime of a core AI pipeline at MENT, after I split one large prompt into parallel calls.', href: '/work/ment/#pipeline' },
+  { value: 'About 33% higher', text: 'Contact enrichment coverage at MENT, measured offline on 250 hand-labeled contacts.', href: '/work/ment/#coverage' },
+  { value: 'Up to 30,000 a day', text: 'Requests to a spam classifier at Lableb, which filtered about 90% of spam queries.', href: '/work/lableb/#spam' },
+];
+
+// The first highlight leads each role on the home page, so it carries the most important result.
 export const cases: Case[] = [
   {
     slug: 'blink', name: 'Blink', period: 'Nov 2025 to Jul 2026',
@@ -33,10 +41,10 @@ export const cases: Case[] = [
     summary: 'Session and attendee recommendations, a beta LangGraph agent for creating flights, and structured extraction from travel documents.',
     intro: 'Blink runs an event-management platform that covers sessions, attendee networking, flights and hotel reservations. I worked on its recommendations, a beta agent for creating flights, and the extraction of travel documents, along with the Python services they depend on.',
     highlights: [
-      'Helped design, and implemented, session recommendations and attendee matchmaking with content-based filtering, and shipped them through staged releases.',
-      'Designed and evaluated a LangGraph flight-creation agent with five tools and a person in the loop. It stayed in beta behind a feature flag.',
-      'Turned flight and hotel PDFs and images into structured data with Docling and Gemini 2.5 Flash.',
-      'Benchmarked self-hosted Gemma 3 12B on AWS GPU instances to judge whether running our own model was feasible.',
+      'Helped design, and implemented, session recommendations and attendee matchmaking, shipped in staged releases.',
+      'Designed and evaluated a LangGraph agent that creates flights, with a person in the loop. It stayed in beta.',
+      'Turned flight and hotel PDFs and images into structured data.',
+      'Benchmarked a self-hosted Gemma 3 12B on AWS GPUs to judge whether running our own model was feasible.',
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'RabbitMQ', 'LangGraph', 'Langfuse', 'Docling', 'Gemini 2.5 Flash', 'AWS EC2 G5', 'Ollama'],
     sections: [
@@ -87,10 +95,10 @@ export const cases: Case[] = [
     summary: 'A pipeline cut from about 15 minutes to under 3, higher enrichment coverage, a Neo4j relationship graph, and the Python services behind them.',
     intro: 'MENT is a privacy-first network-intelligence platform. When a user adds or imports contacts, an enrichment pipeline searches several sources and builds a profile for each person. I worked on that pipeline, the relationship graph, and the backend services around both.',
     highlights: [
-      'Cut a core AI pipeline from ==about 15 minutes to under 3== by splitting one large extraction prompt into parallel calls and merging the results in Python.',
-      'Raised enrichment coverage by ==about 33%== and first-match accuracy by ==5%== over the previous version, measured offline on 250 hand-labeled contacts.',
-      'Contributed MCP tools, RabbitMQ retries and Grafana tracing to the multi-agent enrichment workflows.',
+      'Cut a core AI pipeline from ==about 15 minutes to under 3==.',
+      'Raised enrichment coverage by ==about 33%== and first-match accuracy by ==5%==, measured offline on 250 hand-labeled contacts.',
       'Designed and built a Neo4j graph of people, employers and shared interests.',
+      'Contributed MCP tools, retries and tracing to the multi-agent enrichment workflows.',
     ],
     stack: ['Python', 'Azure OpenAI', 'Gemini 2.5 Pro', 'GPT-4.1', 'MCP', 'Neo4j', 'RabbitMQ', 'Celery', 'Django', 'Grafana'],
     sections: [
@@ -147,8 +155,8 @@ export const cases: Case[] = [
     highlights: [
       'Built a production spam classifier that handled ==up to 30,000 requests a day== and filtered ==about 90%== of spam queries.',
       'Contributed to a SaaS search engine used by Arabic websites.',
-      'Compared several approaches to Arabic spelling correction and moved to one that ran faster with comparable results.',
-      'Trained and evaluated Arabic models for entity recognition, part-of-speech tagging and transliteration, and built Arabic language services.',
+      'Trained and evaluated Arabic NLP models, and built Arabic language services.',
+      'Compared approaches to Arabic spelling correction and moved to one that ran faster with comparable results.',
     ],
     stack: [], // The company's technology is not described anywhere on this site.
     sections: [
@@ -191,8 +199,8 @@ export const cases: Case[] = [
     summary: 'A self-hosted assistant that saves links with editable summaries and finds them again with hybrid search and a tool-using assistant.',
     intro: 'I save a lot of articles, videos, posts and repositories, and then cannot find them. Second Memory stores each one with an editable summary and tags, and brings it back when I describe it in my own words. The backend is FastAPI and PostgreSQL; the client is a Flutter app for web and Android.',
     highlights: [
-      'Hybrid retrieval: vector and full-text search, merged with Reciprocal Rank Fusion and scoped to the account inside the query.',
-      'A LangGraph assistant that searches with tools, streams its answer, and can only link to items the server has verified.',
+      'Vector and full-text search, merged with Reciprocal Rank Fusion.',
+      'A LangGraph assistant that can only link to saved items the server has verified.',
       'Falls back to keyword search when the embedding provider fails.',
       'Tests for ranking, filters, ownership, fallback and streaming, plus a Recall@k and MRR evaluation runner.',
     ],
@@ -242,27 +250,28 @@ export const cases: Case[] = [
   },
 ];
 
+/** `work` starts with the tools that matter most: the page shows the first six and folds the rest. */
 export interface SkillGroup { name: string; note: string; work: string[]; personal: string[]; also?: string[] }
 export const skills: SkillGroup[] = [
   {
     name: 'LLM applications and agents', note: 'Tool calling, structured outputs, tracing, and people in the loop.',
-    work: ['LangGraph', 'LangChain', 'MCP', 'Azure OpenAI', 'GPT-4.1', 'Gemini 2.5', 'Docling', 'Langfuse', 'Ollama'],
+    work: ['LangGraph', 'LangChain', 'MCP', 'Azure OpenAI', 'Gemini 2.5', 'Langfuse', 'GPT-4.1', 'Docling', 'Ollama'],
     personal: ['LangGraph', 'LangChain', 'Groq', 'Gemini embeddings', 'RAG'],
   },
   {
-    name: 'Search, retrieval and recommendations', note: 'Keyword, vector and graph retrieval, and measuring which works better.',
+    name: 'Search, retrieval and recommendations', note: 'Vector and graph retrieval at work, RAG and hybrid search in my own projects.',
     work: ['pgvector', 'Content-based filtering', 'Embeddings', 'Neo4j', 'Offline A/B testing'],
     personal: ['Hybrid search', 'Reciprocal Rank Fusion', 'pgvector', 'ChromaDB', 'Sentence Transformers', 'Recall@k and MRR'],
     also: ['Milvus'],
   },
   {
     name: 'Arabic NLP and machine learning', note: 'Training, evaluating and choosing models.',
-    work: ['Spelling correction', 'NER', 'POS tagging', 'Transliteration', 'Stemming', 'TensorFlow', 'Keras', 'Hugging Face', 'Azure Machine Learning', 'DVC', 'pandas'],
+    work: ['NER', 'Transliteration', 'Spelling correction', 'TensorFlow', 'Hugging Face', 'Azure Machine Learning', 'POS tagging', 'Stemming', 'Keras', 'DVC', 'pandas'],
     personal: ['PyTorch', 'QLoRA', 'PEFT', 'TRL', 'scikit-learn', 'MLflow', 'Snorkel'],
   },
   {
     name: 'Backend engineering', note: 'Python first, with production work in Go and Java.',
-    work: ['Python', 'FastAPI', 'Django', 'Flask', 'Go', 'Java', 'Spring Boot', 'Celery', 'RabbitMQ', 'Redis', 'PostgreSQL', 'Node.js'],
+    work: ['Python', 'FastAPI', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Go', 'Celery', 'Django', 'Flask', 'Java', 'Spring Boot', 'Node.js'],
     personal: ['Python', 'FastAPI', 'SQLAlchemy', 'Pydantic', 'Alembic', 'SSE streaming'],
   },
   {
@@ -308,41 +317,47 @@ export const certifications = [
   'Certificate of Achievement, ICPC (programming contest), May 2018',
 ];
 
-export interface Project { id: string; name: string; status: string; title: string; description: string; result: string; stack: string[]; url: string }
+/** The page prints `description` and `result` for the two larger projects and only `description` for the small ones. `detail` is folded or left to the Twin. */
+export interface Project { id: string; name: string; status: string; title: string; description: string; result: string; detail: string; stack: string[]; url: string }
 export const otherProjects: Project[] = [
   {
     id: 'sila-4b', name: 'SILA-4B', status: 'Fine-tuning experiment, 2026',
     title: 'A fine-tune that lost to its base model',
-    description: 'Can Arabic-only fine-tuning make a small model better at calling tools? I trained a QLoRA adapter for Qwen3-4B on 6,600 synthetic Arabic examples, on an 8 GB laptop GPU, and fixed the pass criteria in advance.',
-    result: 'It failed them. The adapter picked the right tool as often as the base model, but argument mistakes and clarifying questions it did not need cost it points in Arabic, and it slipped in English too. Both models ran with the same prompts, schemas and decoding, on test data checked for overlap with training. A second run on revised data is not finished.',
+    description: 'Can Arabic-only fine-tuning make a small model better at calling tools? I trained a QLoRA adapter for Qwen3-4B on 6,600 synthetic Arabic examples, on an 8 GB laptop GPU.',
+    result: 'No. It got fewer tool calls right than its base model, in Arabic and in English, and failed the pass criteria I had set in advance.',
+    detail: 'The adapter picked the right tool as often as the base model, but argument mistakes and clarifying questions it did not need cost it points in Arabic, and it slipped in English too. Both models ran with the same prompts, schemas and decoding, on test data checked for overlap with training. A second run on revised data is not finished.',
     stack: ['PyTorch', 'Transformers', 'QLoRA', 'PEFT', 'TRL', 'bitsandbytes', 'uv'], url: 'https://github.com/ahmadnouh97/sila-4b',
   },
   {
     id: 'topic-classification', name: 'Topic Classification', status: 'Machine learning pipeline, 2023',
     title: 'Tweet classification with the evaluation built in',
-    description: 'An MLflow pipeline that trains, tunes and evaluates a classifier for six tweet topics, with a Streamlit interface for the data, the metrics and live predictions.',
-    result: 'Snorkel slices report separately on tweets with emojis and on short tweets. The saved run scored a weighted F1 of 0.815 on 2,099 samples, from 0.47 on arts and culture to 0.91 on sports and gaming.',
+    description: 'An MLflow pipeline that trains, tunes and evaluates a classifier for six tweet topics, with a Streamlit interface.',
+    result: 'The saved run scored a weighted F1 of 0.815 on 2,099 samples, from 0.47 on arts and culture to 0.91 on sports and gaming.',
+    detail: 'Snorkel slices report separately on tweets with emojis and on short tweets. The interface shows the data, the metrics and live predictions.',
     stack: ['Python', 'scikit-learn', 'MLflow', 'Snorkel', 'Streamlit'], url: 'https://github.com/ahmadnouh97/e2e-topic-classification',
   },
   {
     id: 'imdb-search', name: 'IMDb Semantic Search', status: 'Retrieval demo, 2024',
     title: 'Find a film by what happens in it',
-    description: 'A Streamlit app that searches movies by meaning. Descriptions, titles, genres, dates and crew are embedded with all-MiniLM-L6-v2 and stored in ChromaDB.',
+    description: 'A Streamlit app that searches movies by meaning, with sentence embeddings stored in ChromaDB.',
     result: 'It covers the whole path from cleaning a Kaggle dataset to indexing, querying and showing results.',
+    detail: 'Descriptions, titles, genres, dates and crew are embedded with all-MiniLM-L6-v2.',
     stack: ['Python', 'ChromaDB', 'Sentence Transformers', 'Streamlit'], url: 'https://github.com/ahmadnouh97/imdb-semantic-search',
   },
   {
     id: 'onepass', name: 'OnePass Face Recognition', status: 'Computer vision app, 2025',
     title: 'Face recognition that stays on your machine',
-    description: 'A webcam app that captures faces and recognizes the ones it has seen before. Frames, crops and embeddings are stored locally.',
-    result: 'It uses MediaPipe and DeepFace when they are installed and falls back to plain OpenCV when they are not. The matching threshold is configurable.',
+    description: 'A webcam app that recognizes the faces it has seen before and keeps everything on the device.',
+    result: 'It uses MediaPipe and DeepFace when they are installed and falls back to plain OpenCV when they are not.',
+    detail: 'It captures faces from the webcam and stores frames, crops and embeddings locally. The matching threshold is configurable.',
     stack: ['Python', 'OpenCV', 'MediaPipe', 'DeepFace', 'uv'], url: 'https://github.com/ahmadnouh97/onepass-face-recognition',
   },
   {
     id: 'this-site', name: 'This portfolio', status: 'Website and AI assistant, 2026',
     title: 'A site you can search and question',
-    description: 'The search at the top of this site runs in your browser. The AI Twin runs on Cloudflare: it picks evidence from the same facts as these pages, drafts an answer, and has a second pass check the draft against that evidence.',
+    description: 'The search runs in your browser. The AI Twin answers from the same facts as these pages, and a second pass checks each answer before you see it.',
     result: 'A draft that fails the check is rewritten once, then withheld. Visitors only ever see an answer that passed.',
+    detail: 'The Twin runs on Cloudflare: it picks evidence, drafts an answer, and has the second pass compare the draft with that evidence.',
     stack: ['TypeScript', 'Vite', 'Cloudflare Pages', 'Groq', 'Turnstile', 'GitHub Actions'], url: 'https://github.com/ahmadnouh97/ahmad-nouh-portfolio',
   },
 ];

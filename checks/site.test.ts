@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { onRequest as chat } from '../functions/api/chat.ts';
 import { onRequest as lead } from '../functions/api/lead.ts';
 import { onRequest as config } from '../functions/api/config.ts';
-import { cases, publicFacts, languages, skills } from '../src/content.ts';
+import { cases, plain, proof, publicFacts, languages, skills } from '../src/content.ts';
 import { chatRequest, MAX_ANSWER_CHARS, MAX_CONVERSATION_CHARS } from '../src/chat-limits.ts';
 import { answerBlocks } from '../src/chat-format.ts';
 import type { Env } from '../functions/api/_shared.ts';
@@ -14,8 +14,7 @@ import { readEvents } from '../src/stream.ts';
 import { groundedAnswer, chatPassages, recruiterPrompts, validateDraft } from '../src/chat-knowledge.ts';
 import { retryAfterSeconds, retryMessage } from '../src/chat-retry.ts';
 import { createIndex, highlight, normalize, stem } from '../src/search.ts';
-import { docs, startingPoint } from '../src/search-docs.ts';
-import { resultRow } from '../src/results.ts';
+import { docs } from '../src/search-docs.ts';
 
 const env: Env = { SITE_ORIGIN: 'https://me.nouhlab.com', GROQ_API_KEY: 'test-groq', RESEND_API_KEY: 'test-resend', TURNSTILE_SECRET_KEY: 'test-secret', TURNSTILE_SITE_KEY: 'test-public', LEAD_FROM: 'Portfolio <portfolio@me.nouhlab.com>' };
 const request = (data: unknown, origin = env.SITE_ORIGIN) => new Request(`${env.SITE_ORIGIN}/api/chat`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -960,8 +959,26 @@ test('search results link to sections that exist and combine both rankings by re
   assert.equal(new Set(docs.map(doc => doc.id)).size, docs.length);
   const { hits } = createIndex(docs)('hybrid search');
   for (const hit of hits) assert.ok(Math.abs(hit.score - [hit.words, hit.characters].reduce((sum: number, rank) => sum + (rank ? 1 / (60 + rank) : 0), 0)) < 1e-12);
+  for (const page of ['index.html', '404.html', ...cases.map(c => `work/${c.slug}/index.html`)]) {
+    const html = await readFile(page, 'utf8');
+    assert.match(html, /<dialog id="site-search"/, `${page} can be searched`);
+    assert.match(html, /data-open-search/, page);
+    const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], `${page} has no repeated ids`);
+  }
+});
+
+test('the results that open the home page match the case studies they link to', async () => {
   const home = await readFile('index.html', 'utf8');
-  for (const doc of startingPoint) assert.ok(home.includes(resultRow(doc)), 'The starting results work without JavaScript');
+  assert.equal(proof.length, 3);
+  for (const item of proof) {
+    const [, slug, id] = item.href.match(/^\/work\/([\w-]+)\/#([\w-]+)$/)!;
+    const c = cases.find(entry => entry.slug === slug)!, section = c.sections.find(entry => entry.id === id)!;
+    const evidence = plain([section.title, ...section.paragraphs].join(' '));
+    for (const number of `${item.value} ${item.text}`.match(/\d[\d,]*%?/g)!) assert.ok(evidence.includes(number), `${number} is explained in ${item.href}`);
+    assert.ok(item.text.includes(c.name), 'Each result names the employer it comes from');
+    assert.ok(home.indexOf(`href="${item.href}"`) < home.indexOf('id="work"'), 'Results come before the work section');
+  }
 });
 
 test('search text handling escapes markup and unifies spelling variants', () => {

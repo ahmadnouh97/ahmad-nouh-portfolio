@@ -27,7 +27,7 @@ export const agent = `<figure class="figure agent"><div class="agent-flag"><p cl
 <ul class="agent-tools" aria-label="Tool categories"><li>Booking</li><li>Attendee search</li><li>Location lookup</li><li>Document parsing</li></ul>
 <div class="agent-person"><strong>A person in the loop</strong></div></div>
 <div class="agent-result"><strong>Flight in the event platform</strong></div>
-<figcaption>Five tools in four categories.</figcaption></figure>`;
+<figcaption>The beta flight-creation agent. It has five tools in four categories.</figcaption></figure>`;
 
 /** Lableb: what each service does to a word. Examples are illustrative, not customer data. */
 export const language = `<figure class="figure language"><table><thead><tr><th scope="col">Service</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Meaning</th></tr></thead><tbody>${[
@@ -48,7 +48,7 @@ export const memoryFlow = `<figure class="figure">${flow([
 const score = (...ranks: number[]) => ranks.reduce((sum, rank) => sum + 1 / (60 + rank), 0).toFixed(4);
 export const fusion = `<figure class="figure fusion"><table><thead><tr><th scope="col">Saved note</th><th scope="col">Vector rank</th><th scope="col">Text rank</th><th scope="col">Fused score</th></tr></thead><tbody>
 <tr><th scope="row">Note B</th><td>2</td><td>1</td><td><mark>${score(2, 1)}</mark></td></tr><tr><th scope="row">Note A</th><td>1</td><td>3</td><td>${score(1, 3)}</td></tr><tr><th scope="row">Note C</th><td>3</td><td>not found</td><td>${score(3)}</td></tr></tbody></table>
-<figcaption>A worked example. Each list adds 1 / (60 + rank), so a note both searches like beats a note only one of them loves. The <a href="/#search">search on my home page</a> ranks its results the same way.</figcaption></figure>`;
+<figcaption>A worked example. Each list adds 1 / (60 + rank), so a note both searches like beats a note only one of them loves. The <button class="link-button" type="button" data-open-search>search on this site</button> ranks its results the same way.</figcaption></figure>`;
 
 const percent = (n: number, total: number) => (n / total * 100).toFixed(1);
 const bar = (n: number, total: number, kind: string) => `<svg class="bar ${kind}" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="6"/><rect class="bar-fill" width="${percent(n, total)}" height="6"/></svg>`;

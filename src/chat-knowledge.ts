@@ -1,8 +1,14 @@
-import { cases, profile, skills, otherProjects, education, languages, certifications, codeExperts, knowledgeNotes, timeline } from './content.ts';
+import { cases, profile, skills, otherProjects, education, languages, certifications, codeExperts, knowledgeNotes, timeline, plain } from './content.ts';
+import type { SkillGroup } from './content.ts';
 import { MAX_ANSWER_CHARS } from './chat-limits.ts';
 
-const thirdPerson = (text: string) => text.replace(/\bI have\b/g, 'Ahmad has').replace(/\bI build\b/g, 'Ahmad builds').replace(/\bI work\b/g, 'Ahmad works').replace(/\bI\b/g, 'Ahmad').replace(/\bMy\b/g, 'His').replace(/\bmy\b/g, 'his');
-const passage = (id: string, title: string, text: string, source = '') => ({ id, title, text: thirdPerson(text), source });
+const verbs: Record<string, string> = { have: 'has', do: 'does', build: 'builds', work: 'works', like: 'likes', write: 'writes', use: 'uses', save: 'saves' };
+const thirdPerson = (text: string) => text
+  .replace(/\bI( also)? (have|do|build|work|like|write|use|save)\b/g, (_, also: string | undefined, verb: string) => `Ahmad${also ?? ''} ${verbs[verb]}`)
+  .replace(/\bI\b/g, 'Ahmad').replace(/\bMy\b/g, 'His').replace(/\bmy\b/g, 'his').replace(/\bme\b/g, 'him');
+const passage = (id: string, title: string, text: string, source = '') => ({ id, title, text: thirdPerson(plain(text)), source });
+
+const toolList = (s: SkillGroup) => `At work: ${s.work.join(', ')}. In personal projects: ${s.personal.join(', ')}.${s.also ? ` Also used, with employer and scope not documented: ${s.also.join(', ')}.` : ''}`;
 
 export const recruiterPrompts = [
   ['Experience', 'Tell me about Ahmad’s professional experience.'],
@@ -15,29 +21,29 @@ export const recruiterPrompts = [
 export const chatPassages = [
   passage('profile', 'Ahmad’s background', `${profile.about}\n\n${profile.intro}\n\n${profile.location}. ${profile.availability}.`),
   passage('experience', 'Experience & scope', knowledgeNotes.experience),
-  passage('career-history', 'Career timeline, including earlier work and internship', timeline.map(row => row.join(' · ')).join('\n'), '/#work'),
+  passage('career-history', 'Career timeline, including earlier work and internship', timeline.map(row => [row.period, row.company, row.role, row.place].filter(Boolean).join(' · ')).join('\n'), '/#work'),
   passage('boundaries', 'Undocumented expertise & boundaries', knowledgeNotes.boundaries),
-  passage('working-style', 'Working style', profile.style),
+  passage('working-style', 'Working style and AI coding tools', `${profile.style}\n\n${profile.tooling}`),
   ...cases.flatMap(c => [
     passage(`${c.slug}-overview`, `${c.name} · Overview`, `${c.role} · ${c.period} · ${c.location}. ${c.headquarters ? `Company headquarters: ${c.headquarters}. ` : ''}${c.intro}\n\n${c.summary}`, `/work/${c.slug}/`),
-    ...c.sections.map((s, i) => passage(`${c.slug}-${i}`, `${c.name} · ${s.title}`, `${c.role} · ${c.period} · ${c.location}.\n\n${c.slug === 'blink' && i === 1 ? s.paragraphs[0] : s.paragraphs.join('\n\n')}`, `/work/${c.slug}/`)),
+    ...c.sections.map((s, i) => passage(`${c.slug}-${i}`, `${c.name} · ${s.title}`, `${c.role} · ${c.period} · ${c.location}.\n\n${s.paragraphs.join('\n\n')}\n\nScope: ${s.scope}`, `/work/${c.slug}/`)),
   ]),
-  passage('blink-ocr', 'Blink · OCR-assisted document extraction', knowledgeNotes.blinkExtraction, '/work/blink/'),
-  ...skills.map((s, i) => passage(`skills-${i}`, s.name, `${s.description}\n\nContext: ${s.context}. Tools used across that work: ${s.tools.join(', ')}.`, '/#skills')),
-  ...otherProjects.map((p, i) => passage(`project-${i}`, `${p.name} · ${p.status}`, `${p.description}\n\n${p.result}\n\nTools: ${p.stack.join(', ')}.`, p.url)),
+  passage('blink-ocr', 'Blink · Document extraction from PDFs and images', knowledgeNotes.blinkExtraction, '/work/blink/'),
+  ...skills.map((s, i) => passage(`skills-${i}`, s.name, `${s.note}\n\n${toolList(s)}`, '/#skills')),
+  ...otherProjects.map((p, i) => passage(`project-${i}`, `${p.name} · ${p.status}`, `${p.title}. ${p.description}\n\n${p.result}\n\nTools: ${p.stack.join(', ')}.`, p.url)),
   passage('sila-results', 'SILA-4B · Evaluation & follow-up', knowledgeNotes.sila, otherProjects[0].url),
   passage('topic-scope', 'Topic Classification · Pipeline & evaluation scope', knowledgeNotes.topicClassification, otherProjects[1].url),
   passage('independent-limits', 'Personal demo evaluation scope', knowledgeNotes.independentProjectLimits, '/#projects'),
   passage('memory-limits', 'Second Memory · Documented boundaries', knowledgeNotes.secondMemoryLimits, '/work/second-memory/'),
   passage('earlier-work', 'Code Experts · Earlier web development', `${codeExperts.role} · ${codeExperts.period} · ${codeExperts.location}. ${codeExperts.description}\n\nTools: ${codeExperts.stack.join(', ')}.`, '/#work'),
-  passage('education', 'Education & certifications', `${education}\n\n${certifications.join('\n')}`),
+  passage('education', 'Education & certifications', `${education.degree}. ${education.school}, ${education.period}.\n\n${certifications.join('\n')}`),
   passage('languages', 'Languages', `${languages.join('\n')}\n\n${knowledgeNotes.language}`),
   passage('contact', 'Contact Ahmad', `Email: ${profile.email}\nLinkedIn: ${profile.linkedin}\nGitHub: ${profile.github}\nYou can also use the portfolio contact form.`, '/#contact'),
 ];
 
 // Short routing labels retain tool names and delivery/evaluation scope without sending passage previews.
 const topicLabels = new Map<string, string>([
-  ...skills.map((group, index) => [`skills-${index}`, `${group.name}; ${group.tools.join(', ')}`] as const),
+  ...skills.map((group, index) => [`skills-${index}`, `${group.name}; ${[...new Set([...group.work, ...group.personal, ...(group.also ?? [])])].join(', ')}`] as const),
   ...cases.flatMap(c => c.sections.map((section, index) => {
     const id = `${c.slug}-${index}`;
     const text = chatPassages.find(p => p.id === id)!.text;

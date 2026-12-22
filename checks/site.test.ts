@@ -13,6 +13,9 @@ import { verifyTurnstile } from '../functions/api/_shared.ts';
 import { readEvents } from '../src/stream.ts';
 import { groundedAnswer, chatPassages, recruiterPrompts, validateDraft } from '../src/chat-knowledge.ts';
 import { retryAfterSeconds, retryMessage } from '../src/chat-retry.ts';
+import { createIndex, highlight, normalize, stem } from '../src/search.ts';
+import { docs, startingPoint } from '../src/search-docs.ts';
+import { resultRow } from '../src/results.ts';
 
 const env: Env = { SITE_ORIGIN: 'https://me.nouhlab.com', GROQ_API_KEY: 'test-groq', RESEND_API_KEY: 'test-resend', TURNSTILE_SECRET_KEY: 'test-secret', TURNSTILE_SITE_KEY: 'test-public', LEAD_FROM: 'Portfolio <portfolio@me.nouhlab.com>' };
 const request = (data: unknown, origin = env.SITE_ORIGIN) => new Request(`${env.SITE_ORIGIN}/api/chat`, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -541,7 +544,9 @@ test('known unsupported or unfinished drafts are corrected even when model revie
   const originalFetch = globalThis.fetch;
   try {
     for (const [id, question, bad, good] of [
-      ['ment-1', 'What does the 33% improvement mean?', 'Correct attribution increased by one-third.', 'Ahmad reported approximately 33% improvement in attribution; the metric definition and relative-versus-absolute interpretation are not documented.'],
+      ['ment-1', 'What does the 33% improvement mean?', 'Correct attribution increased by one-third.', 'The 33% is data-enrichment coverage: more profile fields were collected than in the previous version. Whether it is relative or in percentage points is not specified.'],
+      ['ment-1', 'How much did MENT accuracy improve?', 'Matching accuracy improved by approximately 33%.', 'First-match accuracy rose by 5%, and enrichment coverage by about 33%.'],
+      ['ment-1', 'Is the 33% relative?', 'Coverage rose by 33 percentage points.', 'The record does not say whether the 33% is relative or in percentage points.'],
       ['topic-scope', 'Were the 2,099 samples used for training?', 'The samples were a held-out evaluation set, not part of training.', 'The recorded 2,099 is an evaluation-sample count. Training-set size and overlap with evaluation are not established.'],
       ['ment-overview', 'What did Ahmad build at MENT?', 'At MENT he developed enrichment pipelines using LangGraph and LangChain.', 'At MENT, Ahmad developed LLM extraction and profile-enrichment services.'],
       ['blink-overview', 'What did Ahmad build at Blink?', 'Ahmad built content-based recommendation–', 'Ahmad built content-based attendee and session recommendations at Blink.'],
@@ -619,14 +624,14 @@ test('detailed follow-up context retains complete turns within character and UTF
 test('public content stays attributed and excludes private profile details', async () => {
   assert.deepEqual(cases.map(c => c.name), ['Blink', 'MENT', 'Lableb', 'Second Memory']);
   assert.match(JSON.stringify(cases[0]), /beta/);
-  assert.match(JSON.stringify(cases[1]), /approximately 33%/);
+  assert.match(JSON.stringify(cases[1]), /enrichment coverage by ==about 33%== and first-match accuracy by ==5%==.*250 hand-labeled contacts/);
   assert.match(JSON.stringify(cases[1]), /15 minutes.*under 3/);
   assert.match(JSON.stringify(cases[2]), /30,000 requests/);
   assert.match(JSON.stringify(cases[2]), /about 90%/);
   assert.match(JSON.stringify(cases[2]), /DVC/);
   assert.match(JSON.stringify(cases[3]), /hosted Groq/);
-  assert.deepEqual(languages, ['Arabic - Native or bilingual', 'English - Professional working proficiency', 'Turkish - Intermediate']);
-  assert.doesNotMatch(publicFacts, /\+90|Limited working|salary|residence.permit|Eyüpsultan|20%/i);
+  assert.deepEqual(languages, ['Arabic: Native or bilingual', 'English: Professional working proficiency', 'Turkish: Intermediate']);
+  assert.doesNotMatch(publicFacts, /\+90|Limited working|salary|residence.permit|Eyüpsultan|20%|n8n|164,000|966,054/i);
   assert.deepEqual(cases.slice(0, 3).map(c => [c.location, c.headquarters]), [
     ['Remote', 'Falls Church, Virginia, US'],
     ['Remote', 'Falls Church, Virginia, US'],
@@ -639,15 +644,19 @@ test('public content stays attributed and excludes private profile details', asy
   }
   assert.match(publicFacts, /SILA-4B.*failed acceptance/);
   assert.match(publicFacts, /does not transcribe videos/);
-  assert.ok(skills.some(s => s.tools.includes('Claude Code') && s.tools.includes('Codex')));
+  assert.ok(skills.some(s => s.work.includes('Claude Code') && s.personal.includes('Codex')));
   const html = await readFile('index.html', 'utf8');
   assert.doesNotMatch(html, /<select|>ahmad nouh|—/);
-  assert.match(html, /id="experience-ment"/);
-  assert.match(html, /More engineering detail & measurement context/);
-  assert.match(html, /Parallel LLM extraction/);
+  assert.match(html, /id="role-ment"/);
+  assert.match(html, /<mark>about 15 minutes to under 3<\/mark>/);
+  assert.match(html, /data-race-run/);
+  assert.doesNotMatch(html, /==| style="|n8n/, 'Highlight markers are rendered, and the content security policy blocks inline styles');
   assert.match(html, /role="switch"/);
   assert.match(html, /Ahmad Nouh/);
   assert.match(html, /id="stop-chat"/);
+  const missing = await readFile('404.html', 'utf8');
+  assert.match(missing, /name="robots" content="noindex"/);
+  assert.match(missing, /<form role="search" action="\/" method="get">/, 'The search on the 404 page works without JavaScript');
   assert.doesNotMatch(html, /career-review|confirmed-facts|\.dev\.vars/);
   const css = await readFile('src/style.css', 'utf8');
   assert.match(css, /@media\(prefers-reduced-motion:reduce\).*scroll-behavior:auto.*transition:none!important;animation:none!important.*transform:none/s);
@@ -761,7 +770,7 @@ test('social wording and mixed professional questions use model evidence selecti
 
 test('mixed employer results use factual review without rejecting documented Blink tools', async () => {
   const originalFetch = globalThis.fetch;
-  const answer = 'At Blink, Ahmad designed a feature-flagged LangGraph flight-creation agent with five integrated tools; at MENT, he improved attribution by approximately 33%, with the exact metric definition undocumented.';
+  const answer = 'At Blink, Ahmad designed a feature-flagged LangGraph flight-creation agent with five integrated tools; at MENT, he raised data-enrichment coverage by about 33% and first-match accuracy by 5%.';
   const ids = ['blink-1', 'ment-1'];
   try {
     for (const [text, approved] of [[answer, true], ['At MENT, Ahmad built a LangGraph agent; at Blink, he designed flight-creation workflows.', false]] as const) {
@@ -775,7 +784,7 @@ test('mixed employer results use factual review without rejecting documented Bli
             const reviewed = JSON.parse(payload.messages[1].content);
             assert.equal(reviewed.draft.answer, text);
             assert.deepEqual(reviewed.draft.ids, ids);
-            assert.match(payload.messages[0].content, /MENT agent workflows use n8n and MCP/);
+            assert.match(payload.messages[0].content, /MENT agent workflows use MCP tools/);
           }
           if (stage !== 'portfolio_evidence' && stage !== 'portfolio_review') writes++;
           const content = stage === 'portfolio_evidence' ? { ids } : stage === 'portfolio_review' ? { issues: approved ? [] : ['LangGraph is attributed to MENT without support.'], valid: approved } : { answer: text, ids };
@@ -906,4 +915,52 @@ test('API trust boundaries, provider payloads, errors, and private-question hand
     assert.doesNotMatch(configuration, /test-secret|test-groq|test-resend/);
     assert.equal((await chat({ request: request(conversation), env: { SITE_ORIGIN: env.SITE_ORIGIN } })).status, 503);
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test('site search ranks the right work for English, Arabic, misspelled, and natural-language queries', () => {
+  const search = createIndex(docs);
+  const top = (query: string, count = 1) => search(query).hits.slice(0, count).map(hit => hit.doc.id);
+  for (const [query, expected, within] of [
+    ['recommendations', 'blink-recommendations', 1], ['recomendation', 'blink-recommendations', 1], ['spam', 'lableb-spam', 1],
+    ['latency', 'ment-pipeline', 2], ['neo4j', 'ment-graph', 1], ['knowledge graph', 'ment-graph', 1], ['RAG', 'second-memory-retrieval', 2],
+    ['AI agents', 'blink-agent', 3], ['Go', 'lableb-spam', 1], ['work', 'lableb-search', 9], ['solr', 'lableb-search', 1], ['fine-tuning', 'sila-4b', 1],
+    ['بحث عربي', 'lableb-search', 1], ['توصيات', 'blink-recommendations', 1], ['what did ahmad build with redis?', 'blink-recommendations', 1],
+    ['turkish', 'languages', 1], ['email', 'contact', 1],
+  ] as const) assert.ok(top(query, within).includes(expected), `${query}: ${top(query, 5)}`);
+  for (const name of ['Ahmad', 'Ahmed', 'Ahmet', 'أحمد']) assert.ok(top(name, 2).includes('profile'), `${name}: ${top(name, 3)}`);
+  assert.ok(!search('recomendation').hits.some(hit => hit.doc.id === 'onepass'), 'Recognition is not recommendation');
+  assert.deepEqual(search('Ahmet').readAs, { typed: 'Ahmet', used: 'Ahmad' });
+});
+
+test('site search admits when it finds nothing and never invents experience', () => {
+  const search = createIndex(docs);
+  for (const query of ['', '   ', '?!', 'the', 'kubernetes', 'sap', 'salary', 'xyzzy', 'n8n']) assert.deepEqual(search(query).hits, [], query);
+});
+
+test('every skill named on the site is a search that finds something', () => {
+  const search = createIndex(docs);
+  const names = new Set([...cases.flatMap(c => c.stack), ...skills.flatMap(s => [...s.work, ...s.personal])]);
+  for (const name of names) assert.ok(search(name).hits.length, name);
+});
+
+test('search results link to sections that exist and combine both rankings by reciprocal rank', async () => {
+  const pages = new Map<string, string>();
+  for (const doc of docs) {
+    const [path, id] = doc.href.split('#');
+    if (!pages.has(path)) pages.set(path, await readFile(`${path.slice(1)}index.html`, 'utf8'));
+    assert.ok(pages.get(path)!.includes(`id="${id}"`), doc.href);
+  }
+  assert.equal(new Set(docs.map(doc => doc.id)).size, docs.length);
+  const { hits } = createIndex(docs)('hybrid search');
+  for (const hit of hits) assert.ok(Math.abs(hit.score - [hit.words, hit.characters].reduce((sum: number, rank) => sum + (rank ? 1 / (60 + rank) : 0), 0)) < 1e-12);
+  const home = await readFile('index.html', 'utf8');
+  for (const doc of startingPoint) assert.ok(home.includes(resultRow(doc)), 'The starting results work without JavaScript');
+});
+
+test('search text handling escapes markup and unifies spelling variants', () => {
+  assert.equal(highlight('<b>==90%==</b>'), '&lt;b&gt;<mark class="nowrap">90%</mark>&lt;/b&gt;');
+  assert.equal(highlight('<Redis> ==cache==', new Set(['redi'])), '&lt;<mark>Redis</mark>&gt; cache');
+  assert.equal(normalize('أحمد مكتبة'), 'احمد مكتبه');
+  assert.equal(stem(normalize('المكتبات')), stem(normalize('مكتبة')));
+  assert.notEqual(stem('engine'), stem('engineer'));
 });

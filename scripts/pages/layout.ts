@@ -1,0 +1,36 @@
+import { certifications, education, languages, profile as p, skills } from '../../src/content.ts';
+import { recruiterPrompts } from '../../src/chat-knowledge.ts';
+import { cv, h } from './html.ts';
+
+const icon = (path: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+const icons = {
+  sun: icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'),
+  moon: icon('<path d="M20 14A8.5 8.5 0 0 1 10 3a8.5 8.5 0 1 0 10 11Z"/>'),
+  close: icon('<path d="m6 6 12 12M18 6 6 18"/>'),
+  send: icon('<path d="M12 19V5m-6 6 6-6 6 6"/>'),
+  stop: icon('<rect x="7" y="7" width="10" height="10" fill="currentColor"/>'),
+};
+
+const header = `<a class="skip" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="/">Ahmad Nouh</a><nav id="nav" aria-label="Main"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#background">Background</a><a href="#contact">Contact</a><a href="${cv}">CV</a></nav><button id="theme" class="icon-button theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme">${icons.sun}${icons.moon}</button><button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>`;
+
+const contact = `<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid"><div class="contact-copy"><h2 id="contact-title">Tell me what you are building</h2><p>I am open to AI engineering roles across EMEA: LLM applications and agents, search and NLP, and the backend work around them.</p><ul class="contact-links"><li><a href="mailto:${p.email}">${p.email}</a></li><li><a href="${p.linkedin}">LinkedIn</a></li><li><a href="${p.github}">GitHub</a></li><li><a href="${cv}">CV (PDF)</a></li></ul></div>
+<form id="lead-form"><div class="form-row"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Company<input name="company" autocomplete="organization" maxlength="140" required></label></div><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Message<textarea name="message" rows="5" minlength="10" maxlength="3000" required></textarea></label><div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><div id="lead-challenge"></div><div class="form-end"><button class="button inverse" type="submit">Send message</button><p class="form-note">This goes to my inbox by email. <a href="/privacy/">Privacy</a></p></div><p id="lead-status" class="form-status" role="status" aria-live="polite"></p></form></div></section>`;
+
+const chat = `<dialog id="twin" aria-labelledby="twin-title"><div class="chat"><header class="chat-head"><div><h2 id="twin-title">Ahmad’s AI Twin</h2><p>An AI assistant that answers from the facts on this site</p></div><button class="icon-button" id="close-twin" type="button" aria-label="Close AI Twin">${icons.close}</button></header>
+<div id="chat-log" class="chat-log" role="log" aria-label="Conversation" aria-live="off"><div class="chat-welcome"><p>Ask how something was built, what came of it, or how my experience fits a role. If a detail is not in my public profile, the Twin will say so.</p><div class="chat-prompts">${recruiterPrompts.map(([, question]) => `<button type="button" data-question="${h(question)}">${h(question)}</button>`).join('')}</div></div></div>
+<p id="chat-announcement" class="sr-only" role="status" aria-live="polite"></p>
+<form id="chat-form"><label class="sr-only" for="chat-input">Your question</label><div class="chat-compose"><textarea id="chat-input" name="question" rows="2" maxlength="1200" required dir="auto" placeholder="Ask in any language"></textarea><button id="send-chat" class="button" type="submit" aria-label="Send question">${icons.send}</button><button id="stop-chat" class="button" type="button" aria-label="Stop response" hidden>${icons.stop}</button></div><div id="chat-challenge"></div><p id="chat-status" class="form-status" role="status"></p></form>
+<footer class="chat-foot"><p>AI can make mistakes. Groq or Cloudflare processes your messages, and chats are not stored. <a href="/privacy/">Privacy</a></p><div><button id="clear-chat" type="button" class="link-button">New conversation</button><a href="#contact" id="chat-contact">Contact Ahmad</a></div></footer></div></dialog>`;
+
+const footer = `<footer class="site-footer"><div class="wrap"><p>© ${new Date().getFullYear()} Ahmad Nouh</p><a href="/privacy/">Privacy</a><button class="link-button" id="system-theme" type="button">Use device theme</button><button class="link-button" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div></footer>${chat}`;
+
+const person = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, url: 'https://me.nouhlab.com/', image: 'https://me.nouhlab.com/ahmad-nouh.png', email: `mailto:${p.email}`,
+  sameAs: [p.linkedin, p.github], address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school }, knowsLanguage: languages.map(l => l.split(':')[0]), knowsAbout: skills.slice(0, 4).map(s => s.name), hasCredential: certifications.slice(0, 1),
+}).replaceAll('<', '\\u003c');
+
+export function page({ title, description, path, body, home = false, hidden = false }: { title: string; description: string; path: string; body: string; home?: boolean; hidden?: boolean }) {
+  const url = `https://me.nouhlab.com${path}`;
+  return `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141848" media="(prefers-color-scheme: dark)"><title>${h(title)}</title><meta name="description" content="${h(description)}">${hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}<meta property="og:type" content="${home ? 'profile' : 'article'}"><meta property="og:title" content="${h(title)}"><meta property="og:description" content="${h(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://me.nouhlab.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ahmad Nouh, AI engineer. ${h(p.headline)}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/kufam-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>${home ? `<script type="application/ld+json">${person}</script>` : ''}<script src="/theme.js"></script><script type="module" src="/src/main.ts"></script></head><body>${header}<main id="main">${body}${contact}</main>${footer}</body></html>`;
+}

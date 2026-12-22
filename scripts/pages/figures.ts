@@ -1,4 +1,3 @@
-import { silaResults } from '../../src/content.ts';
 import { ar, h } from './html.ts';
 
 interface Step { name: string; detail: string }
@@ -49,10 +48,6 @@ const score = (...ranks: number[]) => ranks.reduce((sum, rank) => sum + 1 / (60 
 export const fusion = `<figure class="figure fusion"><table><thead><tr><th scope="col">Saved note</th><th scope="col">Vector rank</th><th scope="col">Text rank</th><th scope="col">Fused score</th></tr></thead><tbody>
 <tr><th scope="row">Note B</th><td>2</td><td>1</td><td><mark>${score(2, 1)}</mark></td></tr><tr><th scope="row">Note A</th><td>1</td><td>3</td><td>${score(1, 3)}</td></tr><tr><th scope="row">Note C</th><td>3</td><td>not found</td><td>${score(3)}</td></tr></tbody></table>
 <figcaption>A worked example. Each list adds 1 / (60 + rank), so a note both searches like beats a note only one of them loves. The <button class="link-button" type="button" data-open-search>search on this site</button> ranks its results the same way.</figcaption></figure>`;
-
-const percent = (n: number, total: number) => (n / total * 100).toFixed(1);
-const bar = (n: number, total: number, kind: string) => `<svg class="bar ${kind}" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-track" width="100" height="6"/><rect class="bar-fill" width="${percent(n, total)}" height="6"/></svg>`;
-export const sila = `<figure class="figure sila"><table><thead><tr><th scope="col">Correct answers</th><th scope="col">Base model</th><th scope="col">My fine-tune</th></tr></thead><tbody>${silaResults.map(r => `<tr><th scope="row">${h(r.name)}</th><td><span class="cell-value">${r.base} <small>of ${r.total}</small></span>${bar(r.base, r.total, 'base')}</td><td><span class="cell-value">${r.tuned} <small>of ${r.total}</small></span>${bar(r.tuned, r.total, 'tuned')}</td></tr>`).join('')}</tbody></table><figcaption>One completed run, evaluated on 1 October 2026. Bars show the share of correct answers.</figcaption></figure>`;
 
 export const walkthrough = `<details class="more"><summary>Watch the 48-second walkthrough</summary><div><p>The running app: browsing the library, searching with a paraphrase, then asking the assistant to compare two notes. It uses eight made-up notes, and pauses are trimmed. There is no sound.</p><video controls playsinline preload="none" poster="/projects/second-memory-search.png" width="2048" height="928" aria-label="Second Memory walkthrough: library, search, note details, and assistant with source cards"><source src="/projects/second-memory-walkthrough.mp4" type="video/mp4"><a href="/projects/second-memory-walkthrough.mp4">Download the walkthrough</a></video></div></details>`;
 export const shot = (file: string, width: number, height: number, alt: string, caption: string) => `<figure class="shot"><a href="/projects/${file}.png" aria-label="Open full size: ${h(alt)}"><img src="/projects/${file}.png" width="${width}" height="${height}" loading="lazy" alt="${h(alt)}"></a><figcaption>${h(caption)}</figcaption></figure>`;

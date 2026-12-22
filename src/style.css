@@ -168,14 +168,6 @@ kbd{display:grid;place-items:center;min-width:1.65rem;height:1.65rem;margin-left
 .names-clues{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .names-clues li{background:var(--raise);border-radius:8px;padding:.35rem .8rem}
 .fusion td{font-variant-numeric:tabular-nums}
-.sila th[scope=row]{width:34%;padding-right:1.2rem}
-.sila thead th:not(:first-child){color:var(--ink)}
-.cell-value{white-space:nowrap;font:500 1.25rem/1.2 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cell-value small{font:400 .95rem var(--body);letter-spacing:0;color:var(--ink-soft)}
-.bar{width:100%;height:8px;margin-top:.45rem;border-radius:4px;overflow:hidden}
-.bar-track{fill:var(--line);opacity:.55}
-.bar-fill{fill:var(--bar)}
-.bar.tuned .bar-fill{fill:var(--button)}
 .shot img{width:100%;border-radius:var(--panel-radius);border:1px solid var(--line)}
 .shot figcaption{font-size:.95rem;color:var(--ink-soft);margin-top:.7rem}
 .more summary{cursor:pointer;padding-block:.6rem;font-weight:500;width:fit-content;margin-left:1.1rem;list-style-position:outside}
@@ -190,7 +182,7 @@ kbd{display:grid;place-items:center;min-width:1.65rem;height:1.65rem;margin-left
 .project>div>.more:last-child{margin-top:.75rem}
 #topic-classification .shot{max-width:28rem}
 .links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
-.smaller{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);gap:2.5rem clamp(1.75rem,3.5vw,3.5rem);padding-top:clamp(2.25rem,4vw,3.5rem)}
+.smaller{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-top:1px solid var(--line);gap:3rem clamp(2rem,6vw,6rem);padding-top:clamp(2.25rem,4vw,3.5rem)}
 .smaller article{display:flex;flex-direction:column;align-items:start}
 .smaller h3{font-size:1.3rem;margin-bottom:.6rem}
 .smaller .read-on{margin-top:auto}
@@ -407,12 +399,8 @@ main>.case~.contact,main>.privacy~.contact{margin-top:var(--section)}
   .language tbody tr:last-child{border-bottom:0}
   .language tbody th,.language tbody td{border:0;padding:0}
   .language tbody th,.language tbody td:last-child{grid-column:1/-1}
-  .sila th[scope=row]{width:auto}
   .figure{margin-inline:calc(var(--gutter)*-.4)}
   .names-row{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.25rem 2rem}
-  .cell-value{font-size:1.1rem}
-  .cell-value small{font-size:.85rem}
-  .sila th,.sila td{padding-right:.6rem}
   #chat-form,.chat-log{padding-inline:1.1rem}
   .chat-foot{padding-inline:1.1rem}
 }

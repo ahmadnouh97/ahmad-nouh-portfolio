@@ -35,7 +35,7 @@ export const docs: Doc[] = [
   from('second-memory', 'retrieval', 'Hybrid search with vector and full-text results in one ranking', 'PostgreSQL, pgvector and Reciprocal Rank Fusion, with keyword fallback when embeddings fail.', 'RAG retrieval-augmented generation RRF vector database semantic search embeddings'),
   from('second-memory', 'assistant', 'An assistant that can only link to sources it really found', 'LangGraph tools, streamed answers, and source cards checked on the server.', 'RAG retrieval-augmented generation AI agent LangChain Groq SSE streaming hallucination grounding citations'),
   from('second-memory', 'delivery', 'Tested, containerized and deployed on my own server', 'Docker Compose, GitHub Actions, database migrations and a Recall@k and MRR runner.', 'devops CI/CD deployment evaluation VPS'),
-  project('sila-4b', 'Fine-tuned Qwen3-4B for Arabic tool calling, and it lost to the base model', 'QLoRA on an 8 GB laptop GPU, judged against pass criteria set in advance.'),
+  project('sila-4b', 'Fine-tuned Qwen3-4B for Arabic tool calling', 'QLoRA on an 8 GB laptop GPU, with an evaluation against the base model on 600 test cases.'),
   project('topic-classification', 'Built a tweet classifier with evaluation by class and by slice', 'MLflow training and tuning, Snorkel slices and a Streamlit interface.'),
   project('imdb-search', 'Built a movie search that works by meaning', 'Sentence embeddings in ChromaDB behind a Streamlit interface.'),
   project('onepass', 'Built a face recognition app that runs locally', 'OpenCV with optional MediaPipe and DeepFace, storing everything on the device.'),

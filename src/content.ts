@@ -142,45 +142,44 @@ export const cases: Case[] = [
     role: 'AI Engineer', location: 'Remote', headquarters: 'Dubai, UAE',
     category: 'Arabic search and NLP for businesses',
     title: 'Arabic search, spam filtering and the language services behind them',
-    summary: 'Details removed.',
+    summary: 'A production spam classifier, contributions to a SaaS Arabic search engine, and Arabic NLP models and services.',
     intro: 'Lableb provides Arabic search and language technology to other businesses. I joined as an AI engineering intern from April to July 2020 and continued as an AI engineer, moving between model research and the services that put it to use.',
     highlights: [
-      'Details removed.',
-      'Details removed.',
-      'Details removed.',
-      'Details removed.',
+      'Built a production spam classifier that handled ==up to 30,000 requests a day== and filtered ==about 90%== of spam queries.',
+      'Contributed to a SaaS search engine used by Arabic websites.',
+      'Compared several approaches to Arabic spelling correction and moved to one that ran faster with comparable results.',
+      'Trained and evaluated Arabic models for entity recognition, part-of-speech tagging and transliteration, and built Arabic language services.',
     ],
-    stack: [],
+    stack: [], // The company's technology is not described anywhere on this site.
     sections: [
       {
-        id: 'spam', title: 'Details removed.', label: 'Production service',
+        id: 'spam', title: 'A spam classifier for search boxes', label: 'Production service',
         paragraphs: [
-          'Details removed.',
+          'Search boxes on public websites collect a lot of junk. I built a B2B service that classifies incoming queries and filters the spam. It handled ==up to 30,000 requests a day== and caught ==about 90%== of spam queries, with care taken not to block real ones.',
         ],
-        scope: 'Details removed.',
+        scope: 'The 90% describes the share of spam queries detected or filtered. It is not overall accuracy, precision, or F1. No false-positive rate, customer count, or service-level objective is recorded. How the service is built is not shared publicly.',
       },
       {
         id: 'search', title: 'Search for Arabic websites', label: 'SaaS search contribution',
         paragraphs: [
-          'Details removed.',
-          'Details removed.',
+          'I contributed to the SaaS search engine that Arabic websites use. I ran offline A/B comparisons to choose between variants of spelling correction, entity recognition, transliteration and retrieval, and kept track of how the live search was performing.',
         ],
-        scope: 'Details removed.',
+        scope: 'This was a contribution to a team product. Its technology, size, and internal design are not shared publicly. The A/B comparisons were offline; no live randomized traffic, statistical significance, or business uplift is documented. This is website search, not e-commerce product search.',
       },
       {
         id: 'spelling', title: 'Correcting Arabic spelling', label: 'Research and engineering',
         paragraphs: [
-          'Details removed.',
+          'I compared several approaches to correcting Arabic spelling. The one I moved to gave comparable results and ran faster.',
         ],
-        scope: 'No quantified quality improvement is published for this work because the metric and baseline are not established.',
+        scope: 'No quantified quality improvement is published for this work because the metric and baseline are not established. The approaches compared are not shared publicly.',
       },
       {
         id: 'language-services', title: 'Models and language services', label: 'Arabic NLP',
         paragraphs: [
-          'Details removed.',
-          'Details removed.',
+          'I researched, trained and evaluated Arabic models for named entity recognition, part-of-speech tagging and transliteration, tracking F1, precision, recall or accuracy depending on the task.',
+          'I also built services for synonym extraction, English-to-Arabic transliteration, word stemming, and turning free text into structured data.',
         ],
-        scope: 'These research models are distinct from the production spam service; which models were rolled out is not specified. The record does not assign every framework to a particular service or give throughput for each one.',
+        scope: 'These research models are distinct from the production spam service; which models were rolled out is not specified. How the models and services are built is not shared publicly.',
       },
     ],
   },
@@ -251,7 +250,7 @@ export const skills: SkillGroup[] = [
     personal: ['LangGraph', 'LangChain', 'Groq', 'Gemini embeddings', 'RAG'],
   },
   {
-    name: 'Search, retrieval and recommendations', note: 'From vectors to graphs, and measuring which is better.',
+    name: 'Search, retrieval and recommendations', note: 'Keyword, vector and graph retrieval, and measuring which works better.',
     work: ['pgvector', 'Content-based filtering', 'Embeddings', 'Neo4j', 'Offline A/B testing'],
     personal: ['Hybrid search', 'Reciprocal Rank Fusion', 'pgvector', 'ChromaDB', 'Sentence Transformers', 'Recall@k and MRR'],
     also: ['Milvus'],

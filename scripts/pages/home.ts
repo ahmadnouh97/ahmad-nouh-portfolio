@@ -7,7 +7,7 @@ import { resultRow } from '../../src/results.ts';
 import { agent, language, race, shot, sila, walkthrough } from './figures.ts';
 import { ar, cv, h, heading, paragraphs, rich, tools } from './html.ts';
 
-const examples = ['RAG', 'AI agents', 'recommendations', 'latency', 'Go', 'بحث عربي', 'Ahmet'];
+const examples = ['RAG', 'AI agents', 'recommendations', 'latency', 'spam', 'بحث عربي', 'Ahmet'];
 const example = (query: string) => `<button type="button" data-query="${h(query)}">${/[\u0600-\u06ff]/.test(query) ? ar(query) : h(query)}</button>`;
 
 const hero = `<section class="hero"><div class="wrap hero-top"><div class="hero-copy"><h1>${h(p.headline)}</h1><p class="lede">${h(p.intro)}</p></div><div class="hero-actions"><a class="button" href="${cv}">Read my CV</a><a class="button quiet" href="#contact">Contact me</a></div><img class="portrait" src="/ahmad-nouh-cutout.webp" width="720" height="684" alt="Ahmad Nouh" fetchpriority="high"></div>

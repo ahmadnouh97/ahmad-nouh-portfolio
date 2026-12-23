@@ -648,7 +648,7 @@ test('public content stays attributed and excludes private profile details', asy
     const overview = chatPassages.find(p => p.id === `${employer.slug}-overview`)!;
     assert.ok(overview.text.includes(`Remote. Company headquarters: ${employer.headquarters}.`));
   }
-  assert.match(publicFacts, /SILA-4B.*failed acceptance/);
+  assert.match(publicFacts, /SILA-4B.*was not adopted/);
   assert.match(publicFacts, /does not transcribe videos/);
   assert.ok(skills.some(s => s.work.includes('Claude Code') && s.personal.includes('Codex')));
   const html = await readFile('index.html', 'utf8');
@@ -723,8 +723,8 @@ test('draft validation preserves generated wording and evidence boundaries', () 
   const draft = validateDraft({ answer: '  About six years of professional AI engineering through July 2026.  ', ids: ['experience', 'experience'] });
   assert.equal(groundedAnswer(draft), 'About six years of professional AI engineering through July 2026.');
   const text = (id: string) => chatPassages.find(p => p.id === id)!.text;
-  assert.match(text('sila-results'), /base model 58\/70, trained adapter 53\/70/);
-  assert.match(text('sila-results'), /without a final evaluation/);
+  assert.match(text('sila-results'), /58\/70 for the base model without the prompt and 61\/70 for the adapter/);
+  assert.match(text('sila-results'), /No adapter has passed the acceptance criteria/);
   assert.match(text('topic-scope'), /2,099 evaluation samples/);
   assert.match(text('blink-ocr'), /processing order.*not documented/);
   assert.match(text('boundaries'), /No production GraphRAG/);

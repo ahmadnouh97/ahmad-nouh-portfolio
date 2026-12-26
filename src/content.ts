@@ -44,7 +44,7 @@ export const cases: Case[] = [
       'Helped design, and implemented, session recommendations and attendee matchmaking, shipped in staged releases.',
       'Designed and evaluated a LangGraph agent that creates flights, with a person in the loop. It stayed in beta.',
       'Turned flight and hotel PDFs and images into structured data.',
-      'Benchmarked a self-hosted Gemma 3 12B on AWS GPUs to judge whether running our own model was feasible.',
+      'Benchmarked a self-hosted Gemma 3 12B on AWS GPUs to judge whether to run our own model. We decided against it.',
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'RabbitMQ', 'LangGraph', 'Langfuse', 'Docling', 'Gemini 2.5 Flash', 'AWS EC2 G5', 'Ollama'],
     sections: [
@@ -74,9 +74,9 @@ export const cases: Case[] = [
       {
         id: 'self-hosting', title: 'Should we host the model ourselves?', label: 'Feasibility study',
         paragraphs: [
-          'To answer that with measurements, I served Gemma 3 12B through Ollama on AWS EC2 G5 GPU instances and recorded time to first token, generation speed, end-to-end latency, memory use and GPU utilization. This was a feasibility study, not a production rollout.',
+          'To answer that with measurements, I served Gemma 3 12B through Ollama on AWS EC2 G5 GPU instances and recorded time to first token, generation speed, end-to-end latency, memory use and GPU utilization. The results informed our decision not to self-host, so this stayed a feasibility study.',
         ],
-        scope: 'No numeric benchmark results, cost saving, production traffic, or final hosting decision is documented.',
+        scope: 'The team decided against self-hosting. No numeric benchmark results, cost saving, production traffic, or specific reason for the decision is documented.',
       },
       {
         id: 'backend', title: 'The services around the features', label: 'Backend',

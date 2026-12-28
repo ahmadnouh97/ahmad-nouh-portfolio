@@ -637,7 +637,10 @@ test('public content stays attributed and excludes private profile details', asy
   assert.doesNotMatch(lableb, /microservice|built on|versioned|\d+ documents|thousands of documents/i);
   assert.match(JSON.stringify(cases[3]), /hosted Groq/);
   assert.deepEqual(languages, ['Arabic: Native or bilingual', 'English: Professional working proficiency', 'Turkish: Intermediate']);
-  assert.doesNotMatch(publicFacts, /\+90|Limited working|salary|residence.permit|n8n/i);
+  assert.doesNotMatch(publicFacts, /\+\d{2}|salary|residence.permit|n8n/i);
+  // Specific private terms live in an ignored local file, because listing them here would publish them.
+  const privateTerms: string[] = JSON.parse(await readFile('checks/private-terms.local.json', 'utf8').catch(() => '[]'));
+  privateTerms.forEach((term, i) => assert.ok(!publicFacts.toLowerCase().includes(term.toLowerCase()), `Public content includes private term #${i + 1}`));
   assert.deepEqual(cases.slice(0, 3).map(c => [c.location, c.headquarters]), [
     ['Remote', 'Falls Church, Virginia, US'],
     ['Remote', 'Falls Church, Virginia, US'],

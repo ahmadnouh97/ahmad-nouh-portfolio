@@ -16,3 +16,9 @@ output/pdf/
 # Local review evidence and the CV helper depend on the private workspace.
 /VERIFICATION.md
 /scripts/public-cv.py
+# Local drafts, plans, tool settings and private check data stay out of the public repository.
+/temp/
+/docs/superpowers/
+/.claude/
+/output/
+*.local.*
